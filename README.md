@@ -1,7 +1,7 @@
 # Assignment 1 — Movies API
 
-- **Full name:** Tolganai <Фамилия>
-- **Group:** <Твоя группа>
+- **Full name:** Tolganai Asylkhan
+- **Group:** SE-2538
 - **Last digit of student ID:** 2
 - **Variant:** 2 — Movies (`/api/movies`)
 
