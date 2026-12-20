@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Assignment 1 - Movies API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET / (Info)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/"
+      }
+    },
+    {
+      "name": "GET /api/movies (List all)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/movies"
+      }
+    },
+    {
+      "name": "GET /api/movies?genre=Sci-Fi (Filter)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/movies?genre=Sci-Fi"
+      }
+    },
+    {
+      "name": "GET /api/movies/:id (Get one)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/movies/11111111-1111-4111-8111-111111111111"
+      }
+    },
+    {
+      "name": "POST /api/movies (Create)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Dune\",\"genre\":\"Sci-Fi\",\"year\":2021,\"rating\":8.0}"
+        },
+        "url": "http://localhost:3000/api/movies"
+      }
+    },
+    {
+      "name": "PUT /api/movies/:id (Replace)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Dune Part Two\",\"genre\":\"Sci-Fi\",\"year\":2024,\"rating\":8.5}"
+        },
+        "url": "http://localhost:3000/api/movies/11111111-1111-4111-8111-111111111111"
+      }
+    },
+    {
+      "name": "PATCH /api/movies/:id (Partial update)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rating\":9.0}"
+        },
+        "url": "http://localhost:3000/api/movies/11111111-1111-4111-8111-111111111111"
+      }
+    },
+    {
+      "name": "DELETE /api/movies/:id (Delete)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/movies/11111111-1111-4111-8111-111111111111"
+      }
+    },
+    {
+      "name": "Error: Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{bad"
+        },
+        "url": "http://localhost:3000/api/movies"
+      }
+    },
+    {
+      "name": "Error: Validation failed (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"X\",\"genre\":\"Drama\",\"year\":1800,\"rating\":11}"
+        },
+        "url": "http://localhost:3000/api/movies"
+      }
+    },
+    {
+      "name": "Error: Record not found (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/movies/unknown-id"
+      }
+    },
+    {
+      "name": "Error: Method not allowed (405)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/movies"
+      }
+    }
+  ]
+}
